@@ -1,0 +1,19 @@
+Check display response against an independent numerical solution
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_convergence
+
+Expected behavior
+Maximum absolute error falls from 25.751561 to 0.100921 score units. Late refinements yield ratios between 1.9 and 2.1.
+
+Observed on fictional fixtures
+test_coarse_overshoot (test_convergence.ConvergenceTests.test_coarse_overshoot) ... ok
+test_first_order (test_convergence.ConvergenceTests.test_first_order) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Passed · 2 focused tests. Software only.
+Source SHA-256 before this record pair
+7e6c4f3c3b37de11ad87eb0fe0fbdd3ef0b560125b89b17d11989bd1b8ff805e
