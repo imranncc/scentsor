@@ -1,0 +1,20 @@
+Separate display lag from the underlying command
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_response
+
+Expected behavior
+At a one-unit half-life the display reaches 50 then decays to 32.5. The zero-width command stays at 15.
+
+Observed on fictional fixtures
+test_half_life (test_response.DisplayTests.test_half_life) ... ok
+test_instant_and_slow (test_response.DisplayTests.test_instant_and_slow) ... ok
+test_limit (test_response.DisplayTests.test_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+Passed · 3 focused tests. Software only.
+Source SHA-256 before this record pair
+ae5a905db7d47c1779ea71c0d3348f4cd57aad400aba362a7c77c9ded30ceec6
