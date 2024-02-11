@@ -1,0 +1,20 @@
+Define overlap independently of the sampled scores
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_stimulus
+
+Expected behavior
+Commands at delay six touch without overlap. All 65 signed offsets match the six-unit intersection.
+
+Observed on fictional fixtures
+test_delay_symmetry (test_stimulus.PulseTests.test_delay_symmetry) ... ok
+test_half_open (test_stimulus.PulseTests.test_half_open) ... ok
+test_invalid_clock (test_stimulus.PulseTests.test_invalid_clock) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+Passed · 3 focused tests. Software only.
+Source SHA-256 before this record pair
+73f62a117d17db41c734217dc27be858c8b65ece917be4e1d65c3f05d798de72
