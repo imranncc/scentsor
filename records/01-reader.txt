@@ -1,0 +1,23 @@
+Track consecutive overlap on a shared clock
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_reader
+
+Expected behavior
+At 70 enter, at 51 hold, at 50 release. All 256 binary traces agree with the rolling window.
+
+Observed on fictional fixtures
+test_binary_window_oracle (test_reader.ReaderTests.test_binary_window_oracle) ... ok
+test_clock (test_reader.ReaderTests.test_clock) ... ok
+test_domain (test_reader.ReaderTests.test_domain) ... ok
+test_edges_and_latency (test_reader.ReaderTests.test_edges_and_latency) ... ok
+test_missing_resets_both (test_reader.ReaderTests.test_missing_resets_both) ... ok
+test_truth_table (test_reader.ReaderTests.test_truth_table) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+
+Passed · 6 focused tests. Software only.
+Source SHA-256 before this record pair
+8c04e51314e9d67558ebe71af6f3cd0d34d91bb820711a08346f458078c8efaa
