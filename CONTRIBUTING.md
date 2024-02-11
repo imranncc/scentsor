@@ -1,0 +1,1 @@
+Use the [review prompts](templates/Review.md). Pair a rule change with a boundary test. Record any new assumptions about sampling in the contract. Keep proposed changes limited to fictional data and review the complete generated page before including it.
