@@ -1,0 +1,20 @@
+Flag held events without simultaneous high readings
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_audit
+
+Expected behavior
+The first relay event has zero raw pairs and the second has four. Three separated crossings produce a longest streak of one.
+
+Observed on fictional fixtures
+test_gap_splits_windows (test_audit.EvidenceTests.test_gap_splits_windows) ... ok
+test_handoff_and_end_of_stream (test_audit.EvidenceTests.test_handoff_and_end_of_stream) ... ok
+test_scattered_crossings (test_audit.EvidenceTests.test_scattered_crossings) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+Passed · 3 focused tests. Software only.
+Source SHA-256 before this record pair
+6d88d47203b4e3975fa38e08a9ece142b3d904d35fd5de7d281303261c20e82d
