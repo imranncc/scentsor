@@ -1,0 +1,20 @@
+Scentsor software checks
+24 December 2026 UTC | macOS | Python 3.14.2
+
+From the source root, python3 -B -m unittest -v passed 15 tests.
+The reader matched a rolling-window reference across 256 binary sequences.
+The sweep matched interval arithmetic at all 90 settings. The six dwell
+settings accepted 11, 9, 7, 5, 3 and 1 offsets respectively.
+The command-line test rejected zero dwell with exit 2 and empty stdout.
+
+python3 -B audit.py returned two events. The first had zero raw pairs
+and qualified at tick 3. The second had four and qualified at tick 7.
+This distinguishes remembered activity from simultaneous high values.
+
+Chrome 159 headless, offline, 390 and 1200 CSS pixels wide
+Passed opening the missing sample details and checking tick 6,
+the two initially visible charts, page width and dwell-three matrix row.
+The HTML snapshot matched python3 -B report.py output.
+
+Only synthetic software behavior was checked. No hardware, original model
+execution, physical timing, clinical performance or cross-browser coverage.

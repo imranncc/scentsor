@@ -1,0 +1,1 @@
+This offline tool reads local files into memory. Use small trusted fixtures. Keep personal information and device exports out of reports and examples. For a suspected disclosure, stop sharing the affected output and contact the maintainer privately with a synthetic reproduction. No hosted service or clinical support is provided.

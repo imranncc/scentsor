@@ -1,0 +1,18 @@
+Compare timing failures in an offline trace viewer
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_report
+
+Expected behavior
+The report matches a fresh render byte for byte. It contains ten charts, 90 cells and two expanded comparisons.
+
+Observed on fictional fixtures
+test_snapshot (test_report.ReportTests.test_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK
+
+Passed · 1 focused tests. Software only.
+Source SHA-256 before this record pair
+ead0099f767db589d68664468331171a77df58cb50ab7e12888f131b5428a816
