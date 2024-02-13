@@ -1,0 +1,22 @@
+Search the forward model for compatible commands
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_inverse
+
+Implementation SHA-256 a5d4bdb0d01676de6965e981e0898c61ab903890d9f032aa8763e4306488f7ef
+Test SHA-256 0026881f9d8ae6141a3e3f10ee67ac129fe06fc727761435d8f2a9392842e510
+
+Controlled fault in an isolated copy
+Replace ') <= tolerance' with ') < tolerance' in study/inverse.py.
+Rejected by assertion in test_ambiguity, test_tolerance.
+
+Restored implementation
+test_ambiguity (study.test_inverse.InverseTests.test_ambiguity) ... ok
+test_tolerance (study.test_inverse.InverseTests.test_tolerance) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Passed on fictional examples only.
