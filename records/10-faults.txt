@@ -1,0 +1,20 @@
+Keep perturbations paired across missing readings
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_faults
+
+Expected behavior
+Masking A at tick 3 preserves B and every later score. Extreme offsets clip to zero and 100.
+
+Observed on fictional fixtures
+test_clamp_and_preserve (test_faults.FaultTests.test_clamp_and_preserve) ... ok
+test_invalid (test_faults.FaultTests.test_invalid) ... ok
+test_pairing (test_faults.FaultTests.test_pairing) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+Passed · 3 focused tests. Software only.
+Source SHA-256 before this record pair
+117e39de6df02f55fdb88c6f86fd69d16c26c25e0c4c798b630da5fe3d64550d
