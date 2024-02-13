@@ -4,6 +4,12 @@ Two traces peak at 85. In one replay, both channels stay active together for thr
 
 **[Open the offline viewer](examples/review.html)** in a browser from a local copy. Compare the two open traces, expand **Missing sample**, then inspect tick 6. The table shows why the counter starts again. The final grid compares six waiting periods at fifteen offsets.
 
+## What happens when the display responds slowly?
+
+[Open the interactive timing lab](examples/lab.html) locally. Change B's lag from 0 to 1 with a delay of 3. Inspect the first call, move a gap across the shared interval and compare the two threshold policies. The challenge panel gains 25 timely calls at the cost of seven extra calls. Both outcomes matter.
+
+[Experiment design and commands](docs/Experiments.md) · [Review notes](docs/Reading-results.md) · [Per-change records](records/)
+
 ## Run a counterexample
 
 Use Python 3.9 or newer from this directory. Only the standard library is required.

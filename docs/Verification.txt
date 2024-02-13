@@ -18,3 +18,11 @@ The HTML snapshot matched python3 -B report.py output.
 
 Only synthetic software behavior was checked. No hardware, original model
 execution, physical timing, clinical performance or cross-browser coverage.
+
+Expanded timing lab | 24 December 2026 UTC
+The full suite passed 45 tests, including the 15 checks above.
+At 390 and 1200 CSS pixels, offline Chrome 159 opened the lab at tick 13,
+withheld the call after adding lag or a gap, handled the delay and policy
+controls and restored tick 13 on reset. The challenge table matched
+144 timely, 6 outside, 138 missed, 40 extra and 200 quiet outcomes for
+the alternative. The focused logs and decisions are in records/.
