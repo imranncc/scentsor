@@ -1,0 +1,19 @@
+Challenge the threshold choice on different timing and noise
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_challenge
+
+Expected behavior
+All four input axes are disjoint. Among 528 challenges, 264 contain a gap. Transition margins reproduce both sets of outcome counts.
+
+Observed on fictional fixtures
+test_separate_axes (test_challenge.ChallengeTests.test_separate_axes) ... ok
+test_transition_margins (test_challenge.ChallengeTests.test_transition_margins) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.088s
+
+OK
+
+Passed · 2 focused tests. Software only.
+Source SHA-256 before this record pair
+e9580d0ede300756847f8ddfacd6604d5aa512d3778aff2594ac0e3a63c4d664
