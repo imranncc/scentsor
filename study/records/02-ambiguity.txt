@@ -1,0 +1,22 @@
+Find switch states that share a display reading
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_ambiguity
+
+Implementation SHA-256 d7c4ad48e6064d25419a8ae9cf2d34415716427d50e73dbc23815aa5e063e5c2
+Test SHA-256 e49bedbcc2f8af490a09fa76878be146b1a32383a47cef5da3c54eaa578859fa
+
+Controlled fault in an isolated copy
+Replace 'return sum(BITS[symbol])' with 'return BITS[symbol][0]' in study/ambiguity.py.
+Rejected by assertion in test_one_collision.
+
+Restored implementation
+test_labels (study.test_ambiguity.PartitionTests.test_labels) ... ok
+test_one_collision (study.test_ambiguity.PartitionTests.test_one_collision) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
