@@ -1,0 +1,20 @@
+Score first calls against an independent overlap requirement
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_benchmark
+
+Expected behavior
+Of 360 scenarios, 168 qualify and 192 do not. At zero lag all 56 qualifying cases are timely. Reducing dwell to one produces 32 extras there.
+
+Observed on fictional fixtures
+test_clean_reference (test_benchmark.BenchmarkTests.test_clean_reference) ... ok
+test_denominators (test_benchmark.BenchmarkTests.test_denominators) ... ok
+test_end_excluded (test_benchmark.BenchmarkTests.test_end_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.037s
+
+OK
+
+Passed · 3 focused tests. Software only.
+Source SHA-256 before this record pair
+c412e5838c67f6c77fe0c2ffeddba23b7d15961f491006404aeebdc8df71bdcd
