@@ -1,0 +1,22 @@
+Reject hidden labels and broken observation clocks
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_schema
+
+Implementation SHA-256 80798a9c8790db48ffeda4414cc8a9c263c5e5fa1222a8be346ae2ec389dfc54
+Test SHA-256 aea2f0593c49157f6dc1b0468392af7dbc8a03ab109d0708c83cc63d3be2d94b
+
+Controlled fault in an isolated copy
+Replace 'token else None' with 'token else 0' in study/schema.py.
+Rejected by assertion in test_blank.
+
+Restored implementation
+test_blank (study.test_schema.ObservationTests.test_blank) ... ok
+test_leaks (study.test_schema.ObservationTests.test_leaks) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
