@@ -1,0 +1,19 @@
+Locate outages that erase a confirmed overlap
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_outages
+
+Expected behavior
+All 44 placements agree with intact subintervals. Two missing ticks starting at 8, 10 and 12 give tick 12, no call and tick 10.
+
+Observed on fictional fixtures
+test_clean_subintervals (test_outages.OutageTests.test_clean_subintervals) ... ok
+test_same_width_different_outcome (test_outages.OutageTests.test_same_width_different_outcome) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+
+Passed · 2 focused tests. Software only.
+Source SHA-256 before this record pair
+30cbff287c957e96d065d3ceb3a46c3f4a6170cbc06d354359ad840901eb92f5
