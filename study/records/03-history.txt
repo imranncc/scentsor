@@ -1,0 +1,22 @@
+Recover every compatible four-tick count history
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_history
+
+Implementation SHA-256 2e794de1191c1e76ab95d2149fda83cd0f704bd2dac0d6cefeab8c9351c29f25
+Test SHA-256 74d1d8f6717408cd0ed521c65b7c15b9df00388eaa4b7a14fe5bdf12357176b9
+
+Controlled fault in an isolated copy
+Replace 'choices[v] for v' with 'choices[v][:1] for v' in study/history.py.
+Rejected by assertion in test_every_witness.
+
+Restored implementation
+test_endpoint (study.test_history.HistoryTests.test_endpoint) ... ok
+test_every_witness (study.test_history.HistoryTests.test_every_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
