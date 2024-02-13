@@ -1,0 +1,20 @@
+Expose missed pulses and false pairs from sampling skew
+24 December 2026 UTC | macOS | Python 3.14.2
+From the project root run python3 -B -m unittest -v test_sampling
+
+Expected behavior
+A half-unit pulse is missed at phase zero and observed at phase 0.5. Skew 0.5 creates one pair across touching commands at phase 0.75.
+
+Observed on fictional fixtures
+test_invalid (test_sampling.SamplingTests.test_invalid) ... ok
+test_phase_aliasing (test_sampling.SamplingTests.test_phase_aliasing) ... ok
+test_skew_creates_pair (test_sampling.SamplingTests.test_skew_creates_pair) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+
+Passed · 3 focused tests. Software only.
+Source SHA-256 before this record pair
+884b0b5d05c8f79a7bd6cfd3b160ee9b1b473b26dc017922318fc8f0e20a5f26
