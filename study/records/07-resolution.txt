@@ -1,0 +1,22 @@
+Measure how quantization merges distinct histories
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_resolution
+
+Implementation SHA-256 b349fd03b0511318cf4584d0e36d18c3bef8a9097a9d93ad8b3c4af5f5ea6580
+Test SHA-256 989bc46ed584ac1f7d1b2f1963a432a19cd235e8da7f037f5138009512248c77
+
+Controlled fault in an isolated copy
+Replace '(0.5,2)' with '(1,1)' in study/resolution.py.
+Rejected by assertion in test_reference.
+
+Restored implementation
+test_nested_buckets (study.test_resolution.ResolutionTests.test_nested_buckets) ... ok
+test_reference (study.test_resolution.ResolutionTests.test_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.017s
+
+OK
+
+Passed on fictional examples only.
