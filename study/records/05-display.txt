@@ -1,0 +1,22 @@
+Simulate unequal response times in two lamp drivers
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_display
+
+Implementation SHA-256 444eb858abcfdbde0e1373eaa18c28cb3c477970baf8b68afc94fe0a552fca1f
+Test SHA-256 08f802a9d26ae05f64ac73e414653ed38501d36c549ef121e628d4e669f499b7
+
+Controlled fault in an isolated copy
+Replace 'fraction(dt, b)' with 'fraction(dt, a)' in study/display.py.
+Rejected by assertion in test_symmetry.
+
+Restored implementation
+test_previous_solution (study.test_display.DisplayTests.test_previous_solution) ... ok
+test_symmetry (study.test_display.DisplayTests.test_symmetry) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Passed on fictional examples only.
