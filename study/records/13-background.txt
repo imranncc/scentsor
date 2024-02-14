@@ -1,0 +1,22 @@
+Compare ambient subtraction with mismatched references
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_background
+
+Implementation SHA-256 c3a9bb5d2ebbc52853aba66acf8fd94b548b45dd043140958d6eb5c91abd2dde
+Test SHA-256 9c710f6dc6ff0f68bd0fb8fcc1e3829b422dd23d67b57715bec62ee401925900
+
+Controlled fault in an isolated copy
+Replace 'min(100,s+a)' with 'min(99,s+a)' in study/background.py.
+Rejected by assertion in test_wrong_reference.
+
+Restored implementation
+test_ambiguous_total (study.test_background.AmbientTests.test_ambiguous_total) ... ok
+test_wrong_reference (study.test_background.AmbientTests.test_wrong_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
