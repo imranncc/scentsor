@@ -1,0 +1,22 @@
+Show when different smoothing orders fit the same trace
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_identify
+
+Implementation SHA-256 88f7a56252dbfbaa2844135a1b5272f92e4219a44b6df16752c8a0afc19edeef
+Test SHA-256 28d8a0c32963a563d94a44bcf7b59e290a6c3310e330fff69e615bc262e45ea8
+
+Controlled fault in an isolated copy
+Replace 'state if internal else' with 'state if True else' in study/identify.py.
+Rejected by assertion in test_looser_evidence, test_order.
+
+Restored implementation
+test_looser_evidence (study.test_identify.FitTests.test_looser_evidence) ... ok
+test_order (study.test_identify.FitTests.test_order) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
