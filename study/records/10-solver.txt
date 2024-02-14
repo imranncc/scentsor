@@ -1,0 +1,22 @@
+Cross-check the two-gauge solution by midpoint integration
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_solver
+
+Implementation SHA-256 d131f0029148aaa127892e98bb1d2b56ed88d39179003e7dcce717f9ee0b5687
+Test SHA-256 a11dd871892c1258e864090a941d7396608778cc3188de01805522eb09f52b65
+
+Controlled fault in an isolated copy
+Replace '(mid_x-mid_y)' with '(x-y)' in study/solver.py.
+Rejected by assertion in test_convergence.
+
+Restored implementation
+test_convergence (study.test_solver.SolverTests.test_convergence) ... ok
+test_resolution (study.test_solver.SolverTests.test_resolution) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Passed on fictional examples only.
