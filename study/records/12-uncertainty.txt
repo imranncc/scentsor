@@ -1,0 +1,22 @@
+Keep channel assignments consistent across the full trace
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_uncertainty
+
+Implementation SHA-256 579191de4cd48e9eb2d3d19632956b90907b4bbe7a24ffeea2b1356cad3c64f4
+Test SHA-256 c44703ae1b42dee05d9a491cec1ae1a3cacba2cd2f98454b01cc2325392d5c8c
+
+Controlled fault in an isolated copy
+Replace 'for pair in settings:' with 'for pair in settings[:1]:' in study/uncertainty.py.
+Rejected by assertion in test_multiple_settings_one_path, test_reversal.
+
+Restored implementation
+test_multiple_settings_one_path (study.test_uncertainty.UncertaintyTests.test_multiple_settings_one_path) ... ok
+test_reversal (study.test_uncertainty.UncertaintyTests.test_reversal) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+
+Passed on fictional examples only.
