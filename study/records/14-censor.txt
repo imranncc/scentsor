@@ -1,0 +1,22 @@
+Recover feasible score intervals after clipping
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_censor
+
+Implementation SHA-256 dbb2e56d2f6b5f3193354a4844e029c0f1038b57f349e00ab203b36fbe6dbfd0
+Test SHA-256 bf445e02f401936fea145e8efcd12c1ca49129ada712f3793d07ad9b9c9226ff
+
+Controlled fault in an isolated copy
+Replace '100 if value==100' with '99 if value==100' in study/censor.py.
+Rejected by assertion in test_brute_force, test_missing.
+
+Restored implementation
+test_brute_force (study.test_censor.IntervalTests.test_brute_force) ... ok
+test_missing (study.test_censor.IntervalTests.test_missing) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Passed on fictional examples only.
