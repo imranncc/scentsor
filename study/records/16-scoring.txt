@@ -1,0 +1,22 @@
+Report coverage alongside incorrect and withheld calls
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_scoring
+
+Implementation SHA-256 87bc7a772aaf9cce77c06ecc13bf4ad064b7a0951f468149f0c17529ec8d9a04
+Test SHA-256 2f6dfff50905eadbd6b08e454e8af632d8ac58c193e82464c004e781e29c0de9
+
+Controlled fault in an isolated copy
+Replace 'if calls else None' with 'if calls else 1' in study/scoring.py.
+Rejected by assertion in test_abstention.
+
+Restored implementation
+test_abstention (study.test_scoring.ScoreTests.test_abstention) ... ok
+test_all_outcomes (study.test_scoring.ScoreTests.test_all_outcomes) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
