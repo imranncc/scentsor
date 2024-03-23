@@ -1,0 +1,22 @@
+Compare held overlap with what the raw count reveals
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_bridge
+
+Implementation SHA-256 9832805379b75a44e8cfd1b8626f0298249c18450493be46e5b1d3896ab5eed7
+Test SHA-256 6c43e9e7cc613b05b1dc9905fb7f112005c8e44f42286a3fcf00725e038b8455
+
+Controlled fault in an isolated copy
+Replace 'symbols[r.raw]' with 'symbols[r.state]' in study/bridge.py.
+Rejected by assertion in test_relay.
+
+Restored implementation
+test_gap (study.test_bridge.BridgeTests.test_gap) ... ok
+test_relay (study.test_bridge.BridgeTests.test_relay) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
