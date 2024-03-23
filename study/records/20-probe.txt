@@ -1,0 +1,22 @@
+Find a smallest set of extra labelled readings
+2026-12-25 UTC | macOS | Python 3.14.2
+Run from the repository root
+python3 -B -m unittest -v study.test_probe
+
+Implementation SHA-256 606ce5098de5a653599f5d31089b3f5e1ec4aa9946153ce7385ed96e88cdfa2a
+Test SHA-256 409e50d20cd423679c06859e6029464986687c75f9e3210ea7f4aa6eed78f474
+
+Controlled fault in an isolated copy
+Replace 'for j in (0,1)' with 'for j in (0,)' in study/probe.py.
+Rejected by assertion in test_no_observations.
+
+Restored implementation
+test_count_witnesses (study.test_probe.ProbeTests.test_count_witnesses) ... ok
+test_no_observations (study.test_probe.ProbeTests.test_no_observations) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Passed on fictional examples only.
