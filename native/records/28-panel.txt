@@ -1,0 +1,15 @@
+Simulate eight native scenarios independently of Python
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkPanel()
+
+All 64 rows are finite. Swapping serial lags preserves the needle but changes the hidden gauge. Exchanging lamps mirrors the parallel outputs.
+
+Pulse vs reverse peak gauge difference 0.2386512181
+Passed
+
+Source SHA-256
+07e86fda6d07cc038cc24820703e0788ac393c939c1d1daf009c126b57e75c8d  native/nativeCases.m
+37903fab02c0bcde0b7971ea3b9cf5c2aacafc179223795d87b56ac8f0defc16  native/simulatePanel.m
+c6e3c53bb3554ef88f6270cea9e9a9b46808e1d2ce39208d9cf18371b03d4d01  native/checkPanel.m
+
+Synthetic software checks only.
