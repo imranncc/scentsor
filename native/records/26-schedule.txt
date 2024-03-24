@@ -1,0 +1,14 @@
+Carry hidden state across switch changes
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkSchedule()
+
+The needle rises after release as the gauge falls. Invalid input is rejected and running the same template again starts at zero.
+
+After switch-off gauge 0.23254416 needle 0.32975303
+Passed
+
+Source SHA-256
+695ba61ba50ef86b876c69d373560463906b105b7d8086a83fd3e586a2b48b32  native/runDisplay.m
+4563ab63ef64ed823fda69fbc44e4f12b63d57ea6b328579ed20d7db4c77998c  native/checkSchedule.m
+
+Synthetic software checks only.
