@@ -1,0 +1,22 @@
+scene,policy,total,correct,wrong,ambiguous,inconsistent,coverage,precision
+clean,exact,256,256,0,0,0,1.0,1.0
+clean,bounded,256,256,0,0,0,1.0,1.0
+clean,unknown order,256,16,0,240,0,0.0625,1.0
+fixed,exact,256,256,0,0,0,1.0,1.0
+fixed,bounded,256,256,0,0,0,1.0,1.0
+fixed,unknown order,256,16,0,240,0,0.0625,1.0
+drift,exact,256,256,0,0,0,1.0,1.0
+drift,bounded,256,256,0,0,0,1.0,1.0
+drift,unknown order,256,16,0,240,0,0.0625,1.0
+offset,exact,256,0,0,0,256,0.0,
+offset,bounded,256,256,0,0,0,1.0,1.0
+offset,unknown order,256,16,0,240,0,0.0625,1.0
+gap,exact,256,0,0,0,256,0.0,
+gap,bounded,256,17,0,239,0,0.06640625,1.0
+gap,unknown order,256,3,0,253,0,0.01171875,1.0
+reversed,exact,256,0,0,0,256,0.0,
+reversed,bounded,256,16,240,0,0,1.0,0.0625
+reversed,unknown order,256,16,0,240,0,0.0625,1.0
+off grid,exact,256,0,0,0,256,0.0,
+off grid,bounded,256,2,10,0,244,0.046875,0.16666666666666666
+off grid,unknown order,256,1,0,11,244,0.00390625,1.0

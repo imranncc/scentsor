@@ -1,0 +1,622 @@
+{
+  "fictional": true,
+  "policies": [
+    {
+      "scene": "clean",
+      "policy": "exact",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "clean",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "clean",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 16,
+      "wrong": 0,
+      "ambiguous": 240,
+      "inconsistent": 0,
+      "coverage": 0.0625,
+      "precision": 1.0
+    },
+    {
+      "scene": "fixed",
+      "policy": "exact",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "fixed",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "fixed",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 16,
+      "wrong": 0,
+      "ambiguous": 240,
+      "inconsistent": 0,
+      "coverage": 0.0625,
+      "precision": 1.0
+    },
+    {
+      "scene": "drift",
+      "policy": "exact",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "drift",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "drift",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 16,
+      "wrong": 0,
+      "ambiguous": 240,
+      "inconsistent": 0,
+      "coverage": 0.0625,
+      "precision": 1.0
+    },
+    {
+      "scene": "offset",
+      "policy": "exact",
+      "total": 256,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 256,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "scene": "offset",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 256,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 1.0
+    },
+    {
+      "scene": "offset",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 16,
+      "wrong": 0,
+      "ambiguous": 240,
+      "inconsistent": 0,
+      "coverage": 0.0625,
+      "precision": 1.0
+    },
+    {
+      "scene": "gap",
+      "policy": "exact",
+      "total": 256,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 256,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "scene": "gap",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 17,
+      "wrong": 0,
+      "ambiguous": 239,
+      "inconsistent": 0,
+      "coverage": 0.06640625,
+      "precision": 1.0
+    },
+    {
+      "scene": "gap",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 3,
+      "wrong": 0,
+      "ambiguous": 253,
+      "inconsistent": 0,
+      "coverage": 0.01171875,
+      "precision": 1.0
+    },
+    {
+      "scene": "reversed",
+      "policy": "exact",
+      "total": 256,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 256,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "scene": "reversed",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 16,
+      "wrong": 240,
+      "ambiguous": 0,
+      "inconsistent": 0,
+      "coverage": 1.0,
+      "precision": 0.0625
+    },
+    {
+      "scene": "reversed",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 16,
+      "wrong": 0,
+      "ambiguous": 240,
+      "inconsistent": 0,
+      "coverage": 0.0625,
+      "precision": 1.0
+    },
+    {
+      "scene": "off grid",
+      "policy": "exact",
+      "total": 256,
+      "correct": 0,
+      "wrong": 0,
+      "ambiguous": 0,
+      "inconsistent": 256,
+      "coverage": 0.0,
+      "precision": null
+    },
+    {
+      "scene": "off grid",
+      "policy": "bounded",
+      "total": 256,
+      "correct": 2,
+      "wrong": 10,
+      "ambiguous": 0,
+      "inconsistent": 244,
+      "coverage": 0.046875,
+      "precision": 0.16666666666666666
+    },
+    {
+      "scene": "off grid",
+      "policy": "unknown order",
+      "total": 256,
+      "correct": 1,
+      "wrong": 0,
+      "ambiguous": 11,
+      "inconsistent": 244,
+      "coverage": 0.00390625,
+      "precision": 1.0
+    }
+  ],
+  "resolution": [
+    [
+      [
+        0,
+        0
+      ],
+      1,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      5,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      10,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      25,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        0,
+        0
+      ],
+      50,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      1,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      5,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      10,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      25,
+      81,
+      16,
+      520
+    ],
+    [
+      [
+        1,
+        1
+      ],
+      50,
+      16,
+      81,
+      4872
+    ],
+    [
+      [
+        0.5,
+        2
+      ],
+      1,
+      256,
+      1,
+      0
+    ],
+    [
+      [
+        0.5,
+        2
+      ],
+      5,
+      256,
+      1,
+      0
+    ],
+    [
+      [
+        0.5,
+        2
+      ],
+      10,
+      256,
+      1,
+      0
+    ],
+    [
+      [
+        0.5,
+        2
+      ],
+      25,
+      146,
+      6,
+      166
+    ],
+    [
+      [
+        0.5,
+        2
+      ],
+      50,
+      16,
+      45,
+      2814
+    ]
+  ],
+  "max_error": [
+    {
+      "lag": [
+        1,
+        1
+      ],
+      "substeps": 4,
+      "error": 0.00704501
+    },
+    {
+      "lag": [
+        1,
+        1
+      ],
+      "substeps": 8,
+      "error": 0.00154043
+    },
+    {
+      "lag": [
+        1,
+        1
+      ],
+      "substeps": 16,
+      "error": 0.00036006
+    },
+    {
+      "lag": [
+        1,
+        1
+      ],
+      "substeps": 32,
+      "error": 8.705e-05
+    },
+    {
+      "lag": [
+        1,
+        1
+      ],
+      "substeps": 64,
+      "error": 2.14e-05
+    },
+    {
+      "lag": [
+        1,
+        2
+      ],
+      "substeps": 4,
+      "error": 0.00464959
+    },
+    {
+      "lag": [
+        1,
+        2
+      ],
+      "substeps": 8,
+      "error": 0.0010538
+    },
+    {
+      "lag": [
+        1,
+        2
+      ],
+      "substeps": 16,
+      "error": 0.0002511
+    },
+    {
+      "lag": [
+        1,
+        2
+      ],
+      "substeps": 32,
+      "error": 6.13e-05
+    },
+    {
+      "lag": [
+        1,
+        2
+      ],
+      "substeps": 64,
+      "error": 1.515e-05
+    },
+    {
+      "lag": [
+        2,
+        1
+      ],
+      "substeps": 4,
+      "error": 0.00292055
+    },
+    {
+      "lag": [
+        2,
+        1
+      ],
+      "substeps": 8,
+      "error": 0.00066778
+    },
+    {
+      "lag": [
+        2,
+        1
+      ],
+      "substeps": 16,
+      "error": 0.00015956
+    },
+    {
+      "lag": [
+        2,
+        1
+      ],
+      "substeps": 32,
+      "error": 3.9e-05
+    },
+    {
+      "lag": [
+        2,
+        1
+      ],
+      "substeps": 64,
+      "error": 9.64e-06
+    }
+  ],
+  "visible": [
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "internal": [
+    [
+      1,
+      2
+    ]
+  ],
+  "relay": {
+    "raw": "ABBB",
+    "counts": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "compatible": [
+      "AAAA",
+      "AAAB",
+      "AABA",
+      "AABB",
+      "ABAA",
+      "ABAB",
+      "ABBA",
+      "ABBB",
+      "BAAA",
+      "BAAB",
+      "BABA",
+      "BABB",
+      "BBAA",
+      "BBAB",
+      "BBBA",
+      "BBBB"
+    ],
+    "held": [
+      3
+    ],
+    "raw_joint": 0
+  },
+  "transitions": {
+    "offset": [
+      {
+        "before": "correct",
+        "after": "ambiguous",
+        "number": 240
+      },
+      {
+        "before": "correct",
+        "after": "correct",
+        "number": 16
+      }
+    ],
+    "gap": [
+      {
+        "before": "ambiguous",
+        "after": "ambiguous",
+        "number": 239
+      },
+      {
+        "before": "correct",
+        "after": "ambiguous",
+        "number": 14
+      },
+      {
+        "before": "correct",
+        "after": "correct",
+        "number": 3
+      }
+    ],
+    "reversed": [
+      {
+        "before": "correct",
+        "after": "correct",
+        "number": 16
+      },
+      {
+        "before": "wrong",
+        "after": "ambiguous",
+        "number": 240
+      }
+    ],
+    "off grid": [
+      {
+        "before": "correct",
+        "after": "ambiguous",
+        "number": 1
+      },
+      {
+        "before": "correct",
+        "after": "correct",
+        "number": 1
+      },
+      {
+        "before": "inconsistent",
+        "after": "inconsistent",
+        "number": 244
+      },
+      {
+        "before": "wrong",
+        "after": "ambiguous",
+        "number": 10
+      }
+    ]
+  }
+}
