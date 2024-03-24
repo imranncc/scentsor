@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scentsor | Hidden switches</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f4ed;color:#152e34;font:16px/1.5 system-ui;margin:0}
+main{max-width:1080px;margin:auto;padding:24px}header{background:#0e3639;color:#fff;padding:36px;border-radius:18px}
+h1,h2{font:normal clamp(34px,5vw,55px)/1.08 Georgia;margin:.35em 0}h2{font-size:30px}
+small{color:#a4e4cc;font:700 12px monospace;letter-spacing:2px}p{max-width:76ch}section{margin:16px 0;padding:24px;border-radius:16px;background:white;border:1px solid #dae3dc}
+.controls,.cards{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+select,button{background:#f6f9f8;border:1px solid #668889;color:#13373b;padding:9px;font:inherit;border-radius:7px;max-width:100%}
+button{cursor:pointer}button:hover{background:#c8ebdc}label{font-weight:550}.cards>div{flex:1 1 320px}
+.cards b{font:600 19px monospace}.cards svg{width:100%;display:block}.answer{background:#e1f3e9;padding:15px;border-left:5px solid #15735d;margin:16px 0}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font:14px monospace;text-align:center}
+td,th{padding:9px;border-bottom:1px solid #dfe7e1;white-space:nowrap}th{background:#eef2ef}
+summary{cursor:pointer;margin:12px 0;font-weight:600}text{font:13px monospace;fill:#274347}
+#matches{max-height:150px;overflow:auto;font:15px/1.7 monospace;word-spacing:7px}
+#counts{font:600 17px monospace}.hint{color:#436060;font-size:14px}
+@media(max-width:600px){main{padding:9px}header,section{padding:16px}select{padding:7px}}
+</style>
+<main>
+<header><small>SCENTSOR / OBSERVABILITY</small><h1>Can you tell which switch moved?</h1>
+<p>Four ticks, two switches, one display. The first pair of histories looks different behind the panel and identical on its face. Try giving the switches different response times.</p></header>
+<noscript>This offline demonstration needs JavaScript. The CSV and JSON tables can be read separately.</noscript>
+<section><h2>1. Compare the evidence</h2>
+<p>− means neither switch, + means both. A and B name a single active switch. Scores run from 0 to 100. Each point is sampled at the end of a tick.</p>
+<div class="controls"><label>Response <select id="model"><option value="1">Equal lag</option><option value="0">Instant</option><option value="2">A faster</option><option value="3">B faster</option></select></label>
+<label>Observation <select id="mode"><option>Full trace</option><option>Endpoint</option></select></label>
+<button id="reset">Reset pair</button></div>
+<div class="cards"><div><p><label>History 1 <select id="left"></select></label></p><div id="a"></div></div>
+<div><p><label>History 2 <select id="right"></select></label></p><div id="b"></div></div></div>
+<div class="answer" id="pair" aria-live="polite"></div>
+<details><summary>Why equal readings can persist</summary>With equal lag, each channel contributes the same fraction of a unit response. Adding their unrounded scores loses the label. A different history of which switch was on can yield the same sum at every tick.</details></section>
+<section><h2>2. Try to recover the hidden history</h2>
+<p>History 1 drives this separate experiment. The scene sets the true display settings and background. The decoder sees only the four scores and reference readings. A blank can stand for any score.</p>
+<div class="controls"><label>Scene <select id="scene"></select></label>
+<label>Decoder <select id="policy"><option>exact</option><option selected>bounded</option><option>unknown order</option></select></label>
+<button id="reverse">Try a reversal</button></div>
+<p class="hint">Exact trusts the reference. Bounded allows ±3 points. Both expect a faster A. Unknown order also allows a faster B. Reversed secretly swaps channel speeds. Off grid uses speeds outside the decoder library.</p>
+<div id="observed" class="scroll"></div><div class="answer" id="decision" aria-live="polite"></div>
+<details><summary>All compatible histories</summary><div id="matches"></div></details>
+<button id="save">Save fictional observations as CSV</button>
+<h3>Across all 256 histories in this scene</h3>
+<div class="scroll" id="scores"></div><p id="counts"></p>
+<p class="hint">A unique answer can be wrong. Multiple answers are ambiguous. No matching history means the assumptions cannot explain the record.</p></section>
+<section><h2>3. What an extra gauge reveals</h2>
+<p>Inside a second display, one gauge follows the command and a second follows the first. Swapping the two smoothing times leaves the second gauge unchanged. Measuring the first as well separates the two alternatives.</p>
+<div id="fits" class="scroll"></div>
+<details><summary>Check numerical agreement</summary><p>Largest absolute difference between the exact two-gauge solution and independent midpoint integration at tick boundaries, in normalized units.</p><div id="error" class="scroll"></div></details>
+<details><summary>Inspect the resolution sweep</summary><p>Bucket width groups integer scores by floor division. More colliding pairs means less information about switch identity.</p><div id="resolution" class="scroll"></div></details></section>
+<p>Independent synthetic software demonstration. No original team data or device measurements. Results describe only the specified finite scenarios. <a href="../study/README.md">Model and checks</a></p></main>
+<script>
+const data=/*PAYLOAD*/;
+const el=id=>document.getElementById(id), keys=Object.keys(data.traces);
+function table(head,rows){
+ return '<table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function draw(path,lag,endpoint){
+ const values=data.traces[path][lag];
+ let s='<svg viewBox="0 0 390 215" role="img" aria-label="Scores '+values.join(', ')+'">';
+ for(let y of [0,50,100])s+='<text x="2" y="'+(140-y)+'">'+y+'</text><path stroke="#c8d5d3" d="M38 '+(135-y)+'h340"/>';
+ values.forEach((v,i)=>{
+  const x=78+85*i;
+  s+='<g opacity="'+(endpoint&&i<3?0.25:1)+'"><rect x="'+(x-22)+'" y="'+(135-v)+'" width="44" height="'+v+'" rx="3" fill="#177666"/><text x="'+(x-10)+'" y="'+(126-v)+'">'+v+'</text></g>';
+  s+='<text x="'+(x-4)+'" y="155">'+path[i]+'</text>';
+  for(let j=0;j<2;j++){
+   const on=path[i]==="+"||path[i]==="AB"[j];
+   s+='<rect x="'+(x-22)+'" y="'+(164+22*j)+'" width="44" height="17" rx="4" fill="'+(on?['#2866a3','#b65224'][j]:'#e5ebeb')+'"/>';
+  }
+ });
+ return s+'<text x="15" y="177">A</text><text x="15" y="199">B</text></svg>';
+}
+function pair(){
+ const p=el('left').value,q=el('right').value,j=+el('model').value,end=el('mode').selectedIndex;
+ const key=s=>data.traces[s][j].slice(end?3:0).join(',');
+ el('a').innerHTML=draw(p,j,end);el('b').innerHTML=draw(q,j,end);
+ const n=keys.filter(k=>key(k)===key(p)).length;
+ el('pair').textContent=(key(p)===key(q)?'Same observation. ':'Different observations. ')+n+(n===1?' history fits':' histories fit')+' the first observation under these settings.';
+}
+function recover(){
+ const scene=data.scenes[el('scene').selectedIndex], mode=el('policy').selectedIndex,p=el('left').value;
+ const raw=data.traces[p][scene.lag].map((x,i)=>scene.missing.includes(i)?null:Math.min(100,x+scene.ambient[i]));
+ const d=mode===0?0:3;
+ const found=keys.filter(k=>(mode===2?[2,3]:[2]).some(j=>raw.every((v,i)=>{
+  if(v===null)return true;
+  const x=data.traces[k][j][i],b=scene.reference[i];
+  return Math.min(100,x+Math.max(0,b-d))<=v&&Math.min(100,x+b+d)>=v;
+ })));
+ const status=found.length===0?'Inconsistent':found.length>1?'Ambiguous':found[0]===p?'Correct':'Wrong';
+ el('decision').textContent=status+' · '+found.length+' compatible'+(found.length===1?' history ('+found[0]+')':' histories')+'. Hidden history was '+p+'.';
+ el('matches').textContent=found.join(' ')||'No match';
+ el('observed').innerHTML=table(['Tick',0,1,2,3],[['Score',...raw.map(x=>x??'gap')],['Reference',...scene.reference]]);
+ const rows=data.results.policies.filter(r=>r.scene===scene.name);
+ el('scores').innerHTML=table(['Policy','Correct','Wrong','Ambiguous','Inconsistent'],rows.map(r=>[r.policy,r.correct,r.wrong,r.ambiguous,r.inconsistent]));
+ el('counts').textContent='Unique calls with selected policy: '+(rows[mode].correct+rows[mode].wrong)+' / 256';
+ el('save').onclick=()=>{
+  const text='tick,score\n'+raw.map((v,i)=>i+','+(v??'')+'\n').join('');
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));
+  link.download='fictional.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+ };
+}
+function update(){pair();recover()}
+for(const id of ['left','right']) for(const k of keys)el(id).add(new Option(k,k));
+for(const s of data.scenes)el('scene').add(new Option(s.name,s.name));
+function reset(){el('left').value='ABAB';el('right').value='AAAA';el('model').value='1';el('mode').selectedIndex=0;update()}
+el('reset').onclick=reset;
+el('reverse').onclick=()=>{el('left').value='ABAB';el('scene').value='reversed';el('policy').selectedIndex=1;update()};
+document.querySelectorAll('select').forEach(s=>s.onchange=update);
+const r=data.results;
+el('fits').innerHTML=table(['Observed','Compatible smoothing pairs'],[['Second only',r.visible.map(x=>x.join(' → ')).join(' or ')],['Both',r.internal[0].join(' → ')]]);
+el('error').innerHTML=table(['Lag','Substeps','Maximum error'],r.max_error.map(x=>[x.lag.join(' → '),x.substeps,x.error]));
+el('resolution').innerHTML=table(['Lag','Width','Classes','Largest','Colliding pairs'],r.resolution.map(x=>[x[0].join(' / '),...x.slice(1)]));
+reset();
+</script></html>
