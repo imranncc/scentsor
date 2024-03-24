@@ -1,0 +1,14 @@
+Compare native state trajectories with the analytic reference
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkParity()
+
+All 256 states satisfy the strict bound. A changed tick, altered needle and nonfinite gauge are rejected separately.
+
+Max errors: 4.139516618e-09 3.263194048e-09 4.139516618e-09 4.216262006e-09
+Passed
+
+Source SHA-256
+c3b298ce1a5c77f53eae8aa319cefa58c82c416ac664a316ec5c4d2beaa25b0b  native/verifyParity.m
+f76d7766e1c552a2607700f98c377af0745ed21f0d9b632785622a4c111defb0  native/checkParity.m
+
+Synthetic software checks only.
