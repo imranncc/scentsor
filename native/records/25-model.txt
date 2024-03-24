@@ -1,0 +1,14 @@
+Generate a four-state gauge and lamp model in SimBiology
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkDisplay()
+
+An independent unit-step solution checks all four logged states and the model contains no reactions or species.
+
+Analytic step error 4.593010416e-10
+Passed
+
+Source SHA-256
+a41ade2cefadf1c211b5f530ad7a47fd6395d559fff8b0e8585b622b85f9699c  native/buildDisplay.m
+7aae12b609727fc1789edde977df9b3de7f4a922645ef38b12f0937ada3a8a8e  native/checkDisplay.m
+
+Synthetic software checks only.
