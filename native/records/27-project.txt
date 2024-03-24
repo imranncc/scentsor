@@ -1,0 +1,14 @@
+Save and reload only the generated display model
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkProject()
+
+A saved copy exposes one named model and reproduces four intervals. A second save to the same path must fail.
+
+Project reload difference 0
+Passed
+
+Source SHA-256
+120a96d15d727f6e8356ff61dd318f988ebbbd7f6180532fc24bb673787e1983  native/saveDisplay.m
+525b5a596ae187ac074cc7f59aa59ffe649a260073728fc7fa34078050ee9e87  native/checkProject.m
+
+Synthetic software checks only.
