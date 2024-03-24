@@ -1,0 +1,21 @@
+Freeze exact Python traces for eight display schedules
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v native.test_reference
+
+All 64 rows regenerate exactly. The equal-lag step and both symmetry checks pass.
+
+test_analytic_and_symmetry (native.test_reference.ReferenceTests.test_analytic_and_symmetry) ... ok
+test_fixed_export (native.test_reference.ReferenceTests.test_fixed_export) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+
+Source SHA-256
+8cef2284de3108d6c7ec6158c346eee284ceea07ef9f12f71dce2ea52777a16b  native/__init__.py
+d5b7db84524c4ed1cf18c70f128c874aad7262d171f8cc024460cba251c29acd  native/reference.py
+49f132b4102fbb9b30e0e3bc9823d863d216f5aea88b5d93e460da29b87c1061  native/reference.csv
+c13e5a12415b1f7175e841c5e7c445040cdcd999a6a83ac3113e0f7f42aae9c9  native/test_reference.py
+
+Synthetic software checks only.
