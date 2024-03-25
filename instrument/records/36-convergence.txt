@@ -1,0 +1,18 @@
+Bound integration drift through step refinement
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_convergence
+
+Across four reversal settings, 64 subdivisions keep maximum error below 1e-7 against 512. The final refinement ratio is between 13 and 20.
+
+test_order (instrument.test_convergence.RefinementTests.test_order) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+OK
+
+Implementation SHA-256
+1cfe7a956412066b46ce8f7b2540e717ea8adab33e121eb7f0ca49aaec36a884  instrument/convergence.py
+9e3d475affaba38b0ef580de5d8de8a93c31092a9b72e8f3f917d079e1f7ca25  instrument/test_convergence.py
+
+Simulation checks only.
