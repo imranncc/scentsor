@@ -1,0 +1,20 @@
+Integrate a feedback gauge and a compressed screen
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_dynamics
+
+At zero feedback the two hidden states match the earlier analytic response. Reversing the command flips the output and changing compression leaves internal motion alone.
+
+test_independent_channels (instrument.test_dynamics.DynamicsTests.test_independent_channels) ... ok
+test_prior_limit (instrument.test_dynamics.DynamicsTests.test_prior_limit) ... ok
+test_sign_symmetry (instrument.test_dynamics.DynamicsTests.test_sign_symmetry) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
+
+Implementation SHA-256
+0067c89254110c781c402d851506c1c0f62cad487de90542d3ecdf66978514db  instrument/dynamics.py
+c7fe60122f1d4fb2a53c9b7c128ef032123fccd06b5828fe90797c639a1986f9  instrument/test_dynamics.py
+
+Simulation checks only.
