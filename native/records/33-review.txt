@@ -1,0 +1,26 @@
+Run the complete native study from a clean MATLAB session
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run reviewDisplay()
+
+The full review returns 64 rows. A fresh CSV passes independent Python comparison and the named project reloads.
+
+Analytic step error 4.593010416e-10
+After switch-off gauge 0.23254416 needle 0.32975303
+Project reload difference 0
+Pulse vs reverse peak gauge difference 0.2386512181
+Max errors: 4.139516618e-09 3.263194048e-09 4.139516618e-09 4.216262006e-09
+Samples per tick | peak time | peak level
+1 2.000 0.329753031
+4 1.500 0.351970589
+20 1.600 0.353167662
+Solver differences 4.030923706e-09 5.150526117e-10 2.709392377e-09
+All native checks passed. No existing project was opened.
+Project preview and MATLAB Code Analyzer checks passed
+Passed
+
+Source SHA-256
+58c3fd86c1d2e34d060cab5d33bc34d060b22ae172297f62662c40e0f1071070  native/reviewDisplay.m
+8c75d98ba0a15deab43bf501cf3aafd1d635cfa4701d38f89413f34b8d104b35  native/README.md
+267a70039472a6229cb5de9531cb7b32924f0dbef5f786ecd6e49de6dea90ea8  native/Model.md
+
+Synthetic software checks only.
