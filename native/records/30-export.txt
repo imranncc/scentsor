@@ -1,0 +1,21 @@
+Verify a saved native run without a MATLAB installation
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v native.test_compare
+
+The saved export agrees with Python. Truncation, extra rows, reorder, nonfinite measurements and a wrong state all fail.
+
+test_nonfinite_and_wrong_state (native.test_compare.NativeTests.test_nonfinite_and_wrong_state) ... ok
+test_reject_bad_rows (native.test_compare.NativeTests.test_reject_bad_rows) ... ok
+test_verified_export (native.test_compare.NativeTests.test_verified_export) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+
+Source SHA-256
+540ea9010b3a8a937451e58fb7b730fdcee65e7c0915cc7674b8a5195d08e602  native/native.csv
+b425c6a052d11beca52524f2e7db2a8f2ece7490c1c8f57c0f319ae58de54737  native/compare.py
+2b34be08d0770e09587e97ea4d1f8fd8297daaa1356893b38cbed31d74b0fb1b  native/test_compare.py
+
+Synthetic software checks only.
