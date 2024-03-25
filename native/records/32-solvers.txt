@@ -1,0 +1,13 @@
+Cross-check stiff and nonstiff solver outputs
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkSolvers()
+
+All four levels agree within the bound for equal lags and both orders of a twelvefold lag difference.
+
+Solver differences 4.030923706e-09 5.150526117e-10 2.709392377e-09
+Passed
+
+Source SHA-256
+a78a1afa1c5042896542a1da72d17902537a7de68f1812409ed08dea35041c8b  native/checkSolvers.m
+
+Synthetic software checks only.
