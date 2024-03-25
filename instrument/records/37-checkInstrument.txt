@@ -1,0 +1,14 @@
+Build a native signed display with feedback
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+MATLAB in instrument/ · checkInstrument()
+
+The long step approaches the independent equilibrium with error below 1e-7. Three states are logged and no species or reactions are present.
+
+Equilibrium error 7.162048732e-13
+Passed
+
+Implementation SHA-256
+3fe5bbb8f86562fafeb13d1a52744f50b2ee553b84f8cf24e46bdcc1f4fd335d  instrument/checkInstrument.m
+36cc796132e29ca2058f26583e384b14f7e174336be34be0e63c92f81c3d87db  instrument/buildInstrument.m
+
+Simulation checks only.
