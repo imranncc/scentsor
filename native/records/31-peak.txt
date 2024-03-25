@@ -1,0 +1,16 @@
+Measure the peak missed by whole-tick sampling
+2026-12-25 UTC | macOS on Apple silicon | MATLAB and SimBiology R2026b | Python 3.14.2
+From native/ in MATLAB run checkPeak()
+
+The refined peak occurs within half a fine step of the stationary point. All common endpoints agree and the sampled maximum rises by more than 0.015.
+
+Samples per tick | peak time | peak level
+1 2.000 0.329753031
+4 1.500 0.351970589
+20 1.600 0.353167662
+Passed
+
+Source SHA-256
+42e2bbf9af7db2c30af12865982c964dda779436ce5747cef2301bada50ffc09  native/checkPeak.m
+
+Synthetic software checks only.
