@@ -1,0 +1,14 @@
+Preserve native state across unequal command durations
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+MATLAB in instrument/ · checkIntervals()
+
+Splitting two intervals into four leaves shared endpoints within 2e-7. A negative command drives the internal gauge below zero.
+
+Equivalent split interval difference 2.457145459e-10
+Passed
+
+Implementation SHA-256
+d4b6438726695fcbf0693017182e01c46df2f81bfddcb965ecc5bc863bf42c20  instrument/checkIntervals.m
+a1cb83ccfd98cafb941fa487d6fac9a9fe00a0fbec31ac7391f7d9d9e61a168d  instrument/sweepInstrument.m
+
+Simulation checks only.
