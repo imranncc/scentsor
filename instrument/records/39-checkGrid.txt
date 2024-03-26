@@ -1,0 +1,16 @@
+Run the native command and parameter grid
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+MATLAB in instrument/ · checkGrid()
+
+The native grid has 720 finite rows and all runs end at time eight. Swapping the selected orders changes the gauge by over 0.5 while screens agree.
+
+Swap difference gauge 0.640655441 screen 8.036893373e-10
+Bad screen rejected
+Passed
+
+Implementation SHA-256
+f36e1fa1a4744f296fa68339a61c9dbcb7c8e85bde5947d0b7a411a8f191e5a7  instrument/checkGrid.m
+9afafb649dfc8d59bc865db7cf4d85d211be558cf396a76c8b665736fe7b9ce6  instrument/runGrid.m
+cf9b3180bb8321f3aaf9b14073280b1842e198b53e72dde6a05ed08d312e5487  instrument/grid.csv
+
+Simulation checks only.
