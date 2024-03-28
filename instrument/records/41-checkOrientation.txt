@@ -1,0 +1,13 @@
+Test which trajectories survive a channel swap
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+MATLAB in instrument/ · checkOrientation()
+
+Across three commands every swapped screen agrees within 2e-7. Unequal lag orders differ on the gauge by more than 0.05.
+
+All three commands preserve the visible swap symmetry
+Passed
+
+Implementation SHA-256
+866294bfe97f554850341169bd0f666cb74746c6b3336d485c52ea9290f90930  instrument/checkOrientation.m
+
+Simulation checks only.
