@@ -1,0 +1,20 @@
+Regenerate the native project and grid in a clean directory
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+MATLAB in instrument/ · verifyInstrument(tempname)
+
+Named export, reload, solver comparison, interval checks, orientation and deletion checks pass before CSV export.
+
+Reloaded two-solver difference 5.110100121e-10
+Equilibrium error 7.162048732e-13
+Equivalent split interval difference 2.457145459e-10
+Swap difference gauge 0.640655441 screen 8.036893373e-10
+All three commands preserve the visible swap symmetry
+Native maximin separation 0.00506095127566 with 44 ties
+Preview, overwrite refusal and Code Analyzer passed
+Passed
+
+Implementation SHA-256
+5d8125ddb35f68c420aa1791b06c4ef3f2987ebd10ccb22d3fb9c1b2f94bf10e  instrument/verifyInstrument.m
+0c04f5a18d745df595cbfcd0adbc17134c2f797bab61041b387f6592b8c5bd6b  instrument/saveInstrument.m
+
+Simulation checks only.
