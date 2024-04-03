@@ -1,0 +1,13 @@
+Recompute the schedule ranking by explicit native deletion
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+MATLAB in instrument/ · checkDesign()
+
+The reversal margin agrees within 2e-7. Forty-four pairs tie at the top and MATLAB indices 1 and 3 correspond to endpoints 0 and 2.
+
+Native maximin separation 0.00506095127566 with 44 ties
+Passed
+
+Implementation SHA-256
+f0b5b828f23378a0953b8730ac6e63ff06c6367d49ee0cb4f0d615dc6e823df3  instrument/checkDesign.m
+
+Simulation checks only.
