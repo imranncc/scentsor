@@ -1,0 +1,21 @@
+Compare frozen schedules under noise, erasure and drift
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_stress
+
+The reversal designs are reproduced. The shared readings agree across plans and valid uncertainty sets retain the true setting in the tested cases.
+
+test_frozen (instrument.test_stress.StressTests.test_frozen) ... ok
+test_noise_pairing (instrument.test_stress.StressTests.test_noise_pairing) ... ok
+test_priority_reversal (instrument.test_stress.StressTests.test_priority_reversal) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.098s
+
+OK
+
+Implementation SHA-256
+347085c6c3c486255d0c7a07a7ebefa8804d18c253ecda2de000895adce83c14  instrument/stress.py
+9b13eca4eaa4e2dc5c90c614c4da7ada2c02c00c9ab908cfa2470074d48d5f8e  instrument/test_stress.py
+9fc504410a2dae634a02f8762aa69568198940fadf500371fb1ac3ddefaa5c94  instrument/challenge.csv
+
+Simulation checks only.
