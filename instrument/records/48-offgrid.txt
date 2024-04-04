@@ -1,0 +1,19 @@
+Measure when a unique match hides an absent setting
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_offgrid
+
+Zero shift retains the true setting. A small shift still produces unique answers while larger shifts cause more rejections.
+
+test_detection_limit (instrument.test_offgrid.OffGridTests.test_detection_limit) ... ok
+test_zero_shift (instrument.test_offgrid.OffGridTests.test_zero_shift) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.230s
+
+OK
+
+Implementation SHA-256
+981d95d0f5be3fabc32c5184d4d54dcb1ca8dae9f76e49575cc4d5b4228291f0  instrument/offgrid.py
+115b0cbf5ca7fa97ff91ec4be37e5678b4997f443ce2e3712eb11fc3fde5369e  instrument/test_offgrid.py
+
+Simulation checks only.
