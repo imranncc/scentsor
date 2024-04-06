@@ -1,0 +1,19 @@
+Challenge the schedule choice on a fourth command
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_transfer
+
+The selected relative floor matches direct calculation. All four schedules yield the same fourth-command margin to the displayed precision.
+
+test_relative_floor (instrument.test_transfer.TransferTests.test_relative_floor) ... ok
+test_separate_input (instrument.test_transfer.TransferTests.test_separate_input) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.103s
+
+OK
+
+Implementation SHA-256
+501e893895b9fa7e9a55c6794513be422c93f3a3ff193031021c63c13b5b04f2  instrument/transfer.py
+1c713ac5c249e0c763506a37a287dbe4d860e2b334194726f7503bac3769892f  instrument/test_transfer.py
+
+Simulation checks only.
