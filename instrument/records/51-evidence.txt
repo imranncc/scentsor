@@ -1,0 +1,20 @@
+Rebuild the experiment tables and numerical evidence
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_evidence
+
+All 45 challenge rows match the regenerated results with 6,480 total cases. Numeric summary fields agree at ten decimal places.
+
+test_snapshot (instrument.test_evidence.EvidenceTests.test_snapshot) ... ok
+test_totals (instrument.test_evidence.EvidenceTests.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.568s
+
+OK
+
+Implementation SHA-256
+da6d980f584d12a9f38e792d522f4519c977ad956c7734b514fdea4573ca347f  instrument/evidence.py
+9107990f273b8f343958ed34784ce2309a111a6a0d72733bf5588267f107c065  instrument/test_evidence.py
+a090f3eba0fd3a93c60baf7b4e5187d545b0845d08bd5c9d177363e82ad024f6  instrument/results.json
+
+Simulation checks only.
