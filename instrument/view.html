@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scentsor · Inside the display</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102f32;background:#f3f2ec;font:16px/1.5 system-ui}
+main{max-width:1140px;margin:auto;padding:28px}
+header{background:#0c3334;color:#fafff5;padding:32px 36px;border-radius:20px 20px 0 0}
+h1,h2{font:normal clamp(34px,5vw,59px)/1.1 Georgia;margin:12px 0}h2{font-size:32px}
+p{max-width:78ch;margin:12px 0}header p{color:#d2e8df}
+.tag{font:600 12px monospace;color:#a7e3ce;letter-spacing:2px}
+section{background:white;padding:26px;border-radius:18px;margin:16px 0;border:1px solid #d6e2df}
+section:first-of-type{border-radius:0 0 18px 18px;margin-top:0}
+.controls,.metrics,.split{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-size:14px;font-weight:600}
+select,button{border:1px solid #799593;background:#fff;color:#173e42;border-radius:7px;font:500 15px system-ui;padding:8px;max-width:100%}
+button{cursor:pointer;background:#e3f2ea}button:hover{background:#bfe3d6}
+:focus-visible{outline:3px solid #c04d19;outline-offset:3px}
+.metrics{margin:18px 0}.metrics div{flex:1 1 160px;border-left:3px solid #268168;padding:4px 12px;font-size:14px}
+.metrics b{display:block;font:600 24px monospace}
+.canvas{background:#0b2c31;border-radius:14px;overflow:auto;padding:12px}
+svg{width:100%;min-width:660px;display:block}text{font:14px monospace;fill:#dbeae4}
+.legend{color:#f9faf6;padding:8px;display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.legend b{color:#93efd2}.legend strong{color:#ffbc76}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font:14px monospace;text-align:right}
+td,th{padding:10px;border-bottom:1px solid #e1e9e6;white-space:nowrap}
+th{background:#eff4ef}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;font-weight:600;margin:16px 0}
+.split{align-items:flex-start}.split>div{flex:1 1 320px;min-width:0}
+#map{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;max-width:448px}
+#map button{padding:0;font:600 11px monospace;aspect-ratio:1;border:1px solid transparent;border-radius:4px}
+#map button[aria-pressed=true]{outline:3px solid #c44616;outline-offset:0}
+.note{padding:14px;border-left:3px solid #d15a21;background:#fff2e8}
+.bar{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:6px 0 14px;background:#ddd}
+.bar i{display:block}a{color:#086457}small{font-size:14px;color:#3e5e60}
+@media(max-width:600px){main{padding:9px}header,section{padding:15px}.metrics div{flex-basis:120px}.metrics b{font-size:19px}#map{gap:2px}#map button{font-size:9px}}
+</style></head>
+<body><main>
+<header><div class="tag">SCENTSOR / NATIVE SIMULATION LAB</div>
+<h1>Same screen, different motion.</h1>
+<p>Swap the speed of the internal gauge and pointer. Their order changes the hidden trajectory, yet the screen can look identical. These are saved SimBiology runs from a fictional display.</p></header>
+<noscript>This viewer requires JavaScript. Read instrument/grid.csv for the underlying results.</noscript>
+<section><div class="controls">
+<label>Command <select id="pattern"><option value="reverse">Reversal</option><option value="step">Step</option><option value="stair">Staircase</option></select></label>
+<label>Lag pair <select id="lag"><option>0.5 → 2</option><option>2 → 0.5</option><option>1 → 1</option><option>1 → 3</option><option>3 → 1</option></select></label>
+<label><input id="gain" type="checkbox" checked> Feedback 0.8</label>
+<label><input id="limit" type="checkbox" checked> Compression 2</label>
+<button id="reset">Reset</button></div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div class="canvas"><div class="legend"><b>━ Selected order</b><strong>┅ Swapped order</strong><span>Dots mark interval ends</span></div>
+<svg id="trace" viewBox="0 0 960 420" role="img" aria-label="Command then gauge, pointer and screen. Compare the two lag orders."></svg></div>
+<p id="summary"></p>
+<small>Normalized levels. The command is held over each interval. Straight lines between samples are visual guides. Overlapping lines indicate agreement.</small>
+<details><summary>Inspect native samples</summary><div class="scroll" id="values"></div></details>
+<button id="export">Save selected trace as CSV</button></section>
+<section><h2>Where should you look inside?</h2>
+<p>Keep three screen readings at times 1.5, 4.25 and 8. Add two gauge readings. The map compares every pair across 20 settings after the most damaging single reading is removed. Each square shows the smallest remaining separation in thousandths.</p>
+<div class="split"><div><div id="map"></div><small>Row and column are endpoint indices 0–11. Darker squares indicate more separation. Select a square to inspect it.</small></div>
+<div><div id="choice" class="note" aria-live="polite"></div><p id="ties"></p><button id="best">Select first tied maximum</button>
+<p>Two settings can still overlap if their separation is at most twice the allowed per-reading error. The challenge allows ±0.004. A larger margin helps but does not guarantee recovery below that threshold.</p></div></div>
+<details><summary>What if a clock interval disappears?</summary><div id="intervals" class="scroll"></div><p>Dropping an interval removes every reading at that time. Here the first maximizing designs retain their worst-case margins. That result is specific to these commands.</p></details>
+</section>
+<section><h2>Does the choice transfer?</h2>
+<p>Compare three fixed schedules on the selected command. The first two were chosen using reversal only. All three use all 20 settings and four noise sequences. The loss test removes each of five readings in turn.</p>
+<label>Challenge <select id="mode"><option value="loss">One missing reading</option><option value="clean">Bounded noise</option><option value="bias">Shared bias allowed</option><option value="unmodelled">Shared bias ignored</option><option value="drift">Drifting background</option></select></label>
+<p id="modeText"></p>
+<div id="bars"></div><small>Green is correct, orange is ambiguous, grey is rejected and red is wrong.</small>
+<div class="scroll" id="counts"></div>
+<p class="note">Reversal favors the loss-aware schedule over the late one, 396 versus 386 unique correct answers. Staircase reverses that comparison, 320 versus 384. No single success rate describes both.</p>
+<details><summary>Fourth command and settings outside the menu</summary><p>The fourth command has a different order and clock. All four candidate schedules tie on its worst-case margin. The balanced schedule was selected after inspecting the first three commands.</p><div class="scroll" id="hold"></div>
+<p>Shift the first time constant while leaving the decoder unchanged. Every true setting now lies outside its menu. Even a unique answer can describe a nearby approximation.</p><div id="shift" class="scroll"></div></details></section>
+<section><h2>Which assumptions matter?</h2>
+<p>These local effects always use the original reversal run with feedback and compression. Values show maximum absolute change per fractional parameter change, estimated with paired ±1% perturbations.</p>
+<div class="scroll" id="effects"></div>
+<details><summary>Check cross-language agreement</summary><p>Absolute maxima for 720 endpoints and three states. All must remain below 0.0000002.</p><div class="scroll" id="errors"></div></details>
+<p>Fictional commands and display scores only. No experimental data or biological performance claims. <a href="../instrument/Design.md">Experiment design</a> · <a href="observability.html">Hidden switches</a> · <a href="lab.html">Timing lab</a></p></section></main>
+<script>
+const data=/*GRID*/;
+const el=id=>document.getElementById(id);
+const table=(head,rows)=>'<table><thead><tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const fixed=n=>n.toFixed(6);
+const times=data.runs.step[0].points.map(r=>r[0]);
+const X=t=>135+t*99;
+let selected='0,2';
+function render(){
+ const name=el('pattern').value,i=el('lag').selectedIndex;
+ const flags=2*Number(el('gain').checked)+Number(el('limit').checked);
+ const id=4*i+flags,other=4*[1,0,2,4,3][i]+flags;
+ const a=data.runs[name][id].points,b=data.runs[name][other].points;
+ const delta=j=>Math.max(...a.map((r,k)=>Math.abs(r[j]-b[k][j])));
+ el('metrics').innerHTML=[['Gauge difference',fixed(delta(2))],['Pointer difference',delta(3).toExponential(2)],['Screen difference',delta(4).toExponential(2)]].map(([label,v])=>'<div>Peak '+label.toLowerCase()+'<b>'+v+'</b></div>').join('');
+ el('summary').textContent=i===2?'Both time constants are one. Swapping them leaves the model unchanged.':'The two screen traces agree within solver tolerance. The internal gauge distinguishes these settings.';
+ let s='';
+ for(let t=0;t<=8;t++)s+='<path d="M'+X(t)+' 8v375" stroke="#285157"/><text x="'+X(t)+'" y="406">'+t+'</text>';
+ ['Command','Gauge','Pointer','Screen'].forEach((label,k)=>{
+  let mid=52+95*k;
+  s+='<text x="9" y="'+mid+'">'+label+'</text><path stroke="#527377" d="M135 '+mid+'h792"/>';
+  if(k===0){
+   let d='M135 '+(mid-36*a[0][1]);
+   a.forEach(r=>d+='V'+(mid-36*r[1])+'H'+X(r[0]));
+   s+='<path d="'+d+'" fill="none" stroke="#c6d9dc" stroke-width="2"/>';
+  }else{
+   [a,b].forEach((rows,j)=>{
+    const pts=rows.map(r=>[X(r[0]),mid-36*r[k+1]]);
+    const color=j?'#ffbc76':'#93efd2';
+    s+='<polyline fill="none" stroke="'+color+'" stroke-width="'+(j?2:4)+'" stroke-dasharray="'+(j?'7 6':'none')+'" points="135,'+mid+' '+pts.join(' ')+'"/>';
+    pts.forEach(([x,y])=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+(j?2:4)+'" fill="'+color+'"/>');
+   });
+  }
+ });
+ el('trace').innerHTML=s+'<text x="9" y="406">Time</text>';
+ el('values').innerHTML=table(['Time','Input','Gauge','Pointer','Screen','Swap gauge','Swap screen'],a.map((r,k)=>[r[0],r[1],...r.slice(2).map(fixed),fixed(b[k][2]),fixed(b[k][4])]));
+ el('export').onclick=()=>{
+  let raw='time,command,gauge,pointer,screen\n'+a.map(r=>r.join(',')).join('\n')+'\n';
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([raw],{type:'text/csv'}));l.download='display-'+name+'-'+id+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1500);
+ };
+ mapView();challenge();
+}
+function choose(key){
+ selected=key;
+ const entries=data.rankings[el('pattern').value];
+ const [score,pair]=entries.find(row=>row[1].join(',')===key);
+ el('choice').textContent='Gauge endpoints '+key+' at times '+pair.map(i=>times[i]).join(' and ')+'. Worst separation '+fixed(score)+'. '+(score>0.008?'Above twice the noise bound.':'No guaranteed separation at this noise level.');
+ el('map').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===key)));
+}
+function mapView(){
+ const entries=data.rankings[el('pattern').value],best=entries[0][0];
+ el('map').innerHTML='';
+ const sorted=entries.slice().sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]);
+ for(let k=0;k<12;k++){let x=document.createElement('small');x.textContent=k;x.style.gridRow=k+1;x.style.gridColumn=k+1;el('map').append(x)}
+ sorted.forEach(([score,[i,j]])=>{
+  const b=document.createElement('button');b.value=[i,j].join(',');b.style.gridRow=i+1;b.style.gridColumn=j+1;
+  b.textContent=Math.round(score*1000);b.title='Endpoints '+i+' and '+j+' · '+fixed(score);b.setAttribute('aria-label',b.title);
+  b.style.background='hsl(164 48% '+(96-68*score/best)+'%)';b.style.color=score/best>0.68?'white':'#102f32';b.onclick=()=>choose(b.value);el('map').append(b);
+ });
+ el('ties').textContent=entries.filter(e=>Math.abs(e[0]-best)<1e-10).length+' of 66 pairs share the largest margin. The first pair in index order breaks ties.';
+ el('best').onclick=()=>choose(entries[0][1].join(','));choose(selected);
+}
+function challenge(){
+ const mode=el('mode').value;
+ el('modeText').textContent=({loss:'Each run loses one reading. Other scores retain bounded noise.',clean:'Only the independent bounded noise is present.',bias:'One unknown offset is shared across readings. The decoder allows it.',unmodelled:'The same biased readings are decoded as though the offset were zero.',drift:'Offset changes with time. The decoder assumes a constant offset.'})[mode];
+ const rows=data.challenge.filter(r=>r.mode===mode&&r.command===el('pattern').value);
+ const labels=['Intact · 0,1','Loss-aware · 0,2','Late · 10,11'];
+ el('bars').innerHTML=rows.map((r,i)=>'<b>'+labels[i]+'</b> · '+r.correct+' / '+r.total+' correct<div class="bar">'+['correct','ambiguous','reject','wrong'].map((k,j)=>'<i style="width:'+100*r[k]/r.total+'%;background:'+['#167459','#e79a48','#849a9e','#b43532'][j]+'"></i>').join('')+'</div>').join('');
+ el('counts').innerHTML=table(['Plan','Correct','Ambiguous','Rejected','Wrong','Truth excluded'],rows.map((r,i)=>[labels[i],r.correct,r.ambiguous,r.reject,r.wrong,r.excluded]));
+ el('shift').innerHTML=table(['Lag shift','Unique','Rejected','Ambiguous'],data.offgrid.filter(r=>r.command===el('pattern').value).map(r=>[100*r.shift+'%',r.unique,r.reject,r.ambiguous]));
+}
+el('hold').innerHTML=table(['Plan','Pair','Margin'],data.holdout.map(r=>[r.name,r.pair.join(','),fixed(r.margin)]));
+el('intervals').innerHTML=table(['Command','One slot','Whole interval'],data.outages.map(r=>[r.name,fixed(r.single),fixed(r.common)]));
+el('errors').innerHTML=table(['State','Max error'],Object.entries(data.errors).map(([k,v])=>[k,v.toExponential(5)]));
+el('effects').innerHTML=table(['Parameter','Gauge','Pointer','Screen'],Object.entries(data.sensitivity).map(([k,v])=>[k,...v.map(fixed)]));
+for(const id of ['pattern','lag','gain','limit'])el(id).onchange=render;
+el('mode').onchange=challenge;
+el('reset').onclick=()=>{el('pattern').value='reverse';el('lag').selectedIndex=0;el('gain').checked=true;el('limit').checked=true;el('mode').value='loss';selected='0,2';render()};
+render();
+</script></body></html>

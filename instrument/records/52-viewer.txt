@@ -1,0 +1,22 @@
+Explore native trajectories and all 66 sampling schedules
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_viewer
+
+The offline HTML regenerates exactly. Browser checks compare 720 readings, 198 schedule margins, 45 result rows and a 12-row download.
+
+test_offline (instrument.test_viewer.ViewerTests.test_offline) ... ok
+test_rebuild (instrument.test_viewer.ViewerTests.test_rebuild) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+
+Implementation SHA-256
+42373ef5c69b19f2e78d3fb6e4b18a3eddc3d470eb71b69de09a2230c2d00e7b  instrument/viewer.py
+0dcb59d70f3423ff878f04decdac6aac282e6f5e9e4bae6df398133f1e7a0dbb  instrument/test_viewer.py
+f5fa9c7e919ce28dcb35152e33b085c5ea5ebf08f0ffe2a78e22bfc93e53edba  instrument/view.html
+a978c58a06057455141ca20e7d991c4bfac40add35e7179e45f9c5e863fc1f76  instrument/Design.md
+14157ddaea53c6d41cb0287bb7c0767a02a41f2c5cb2119f7060558aefc839d8  examples/instrument.html
+
+Simulation checks only.
