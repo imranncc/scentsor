@@ -1,4 +1,19 @@
-# Scentsor | Two signals on one clock
+# Scentsor | What can a display tell you?
+
+Two displays can agree at every recorded instant while the mechanisms behind them move differently. This project uses fictional switches, gauges and screens to investigate what you can recover from limited readings.
+
+**[Open the feedback display lab](examples/instrument.html)** from a local copy. Swap the lag order, compare the internal gauge and choose when to sample it. The loss-aware schedule recovered 396 of 400 reversal cases, then only 320 of 400 on another command.
+
+| Question | Start here |
+| --- | --- |
+| Can a hidden setting be recovered from a noisy screen? | [SimBiology feedback experiment](instrument/README.md) |
+| Does a native simulation agree with an analytic model? | [Four-state MATLAB and Python comparison](native/README.md) |
+| Which different inputs look the same? | [Hidden switch explorer](examples/observability.html) and [study guide](study/README.md) |
+| When should two signals count as simultaneous? | [Timing lab](examples/lab.html) and the replay below |
+
+Run `python3 -B -m instrument.reproduce` from the root to check both saved native exports and rebuild the feedback report without MATLAB. Python 3.14.2 was used for the recorded checks. Fresh native runs require MATLAB with SimBiology. The studies use newly invented signal models and synthetic data only.
+
+## Two signals on one clock
 
 Two traces peak at 85. In one replay, both channels stay active together for three ticks. Shift the second trace one tick later and the overlap shrinks to two. A peak summary would treat these runs alike.
 

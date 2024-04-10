@@ -1,0 +1,22 @@
+Verify both simulation studies from the project overview
+25 December 2026 UTC | macOS | MATLAB and SimBiology R2026b | Python 3.14.2
+python3 -B -m unittest -v instrument.test_reproduce
+
+An existing output directory is refused. Editing a rebuilt JSON file identifies that file as stale. Both native studies pass and the saved report rebuilds exactly.
+
+test_drift (instrument.test_reproduce.ReproductionTests.test_drift) ... ok
+test_preserve (instrument.test_reproduce.ReproductionTests.test_preserve) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.571s
+
+OK
+
+Implementation SHA-256
+39bb15284960568d72458560bb025f016411e100a29abbd124ab8067818618cc  instrument/reproduce.py
+6f88c0d83028ad6000e02f7a7035608cd448f97819cbd02347afcc7bba6c1864  instrument/test_reproduce.py
+4e56430f4035b9b71e065654f78995c313bbe1f7242fa35b0581a09a51ba4bb5  instrument/README.md
+e6acc549c1144a51f5f216c34f953598e2b6359726a05bf4cb2425e03470e603  instrument/Replay.md
+d0c5f8f96a5e1f55830ecdc9b010459d5e9720d7771d9a286c1454c5c3e2862f  README.md
+
+Simulation checks only.

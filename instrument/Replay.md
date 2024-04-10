@@ -1,0 +1,9 @@
+# Reproduction and fault isolation
+
+1. Run the full suite with `python3 -B -m unittest` from the root. Earlier replay, switch and native reference tests should still pass. Compare native/grid inputs independently with `python3 -B -m native.compare` and `python3 -B -m instrument.parity`.
+2. In MATLAB, confirm that sbiomodel and sbiosimulate resolve. Use the [four-state guide](../native/README.md) for the earlier implementation. For the feedback model use verifyInstrument in a clean working copy. Its destination must not already exist. Leave projects and application preferences outside the source tree.
+3. Compare both fresh CSVs with `python3 -B -m instrument.reproduce --native /path/to/run.csv --grid /path/to/grid.csv`. Check shape, identifiers, end times and command values first. A solver run ending early or missing a state is a failure. Do not increase tolerance to force agreement.
+4. For a viewer mismatch, regenerate into an unused directory with `--out`. Compare numeric content before replacing any snapshot. Python math-library and release differences may affect final digits. The strict byte check targets the recorded environment. The tolerance check is the cross-solver criterion.
+5. Verify the viewer offline at wide and narrow widths. Select Staircase, inspect the loss totals and choose a late pair on the map. Reset and export the reversal. The export should contain 12 synthetic samples. The controls use saved runs and do not start MATLAB.
+
+The source of truth for the plots is grid.csv. If an intentional change affects the model, separately review the new native grid, both implementations, the scenario table, JSON and generated HTML before replacing anything. Restore the previous matching set together on failure. Keep stale, conflicting or unknown observations out of the accepted fixtures.
